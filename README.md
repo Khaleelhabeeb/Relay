@@ -859,6 +859,7 @@ The `relay` CLI works against a running server. It only needs the config file, n
 
 | Task | Command |
 |---|---|
+| Follow incoming webhooks and delivery changes | `relay events watch` |
 | What needs attention right now | `relay stats` |
 | See everything waiting for an owner | `relay events list --held` |
 | See payments nobody claimed | `relay events list --status unresolved` |
@@ -871,6 +872,15 @@ The `relay` CLI works against a running server. It only needs the config file, n
 | See deliveries an application missed | `relay deliveries list --status exhausted` |
 | Replay them once the application is back | `relay deliveries retry del_…` |
 | List registrations | `relay registrations list --application app_b` |
+
+Run `relay events watch` in a second terminal while sending a test webhook. It shows the ten
+most recent events, then checks the newest 100 every two seconds and prints only changes.
+Press Ctrl+C to stop. Each line includes the event ID for `relay events inspect`. Delivery
+times measure the final attempt. Retry delays are shown as of the update. Payment payloads
+and references stay hidden. Set `NO_COLOR=1` to disable terminal colors.
+
+This live view can miss short-lived states, bursts of more than 100 events between polls,
+and updates to older events. Use `relay events inspect` for the recorded history.
 
 Every list and `stats` command accepts `--json`, which prints the same records as the admin API.
 `relay events list` returns 50 events by default (`--limit` up to 500). When there are more, it

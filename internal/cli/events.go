@@ -17,7 +17,7 @@ import (
 func newEventsCmd() *cobra.Command {
 	cmd := &cobra.Command{Use: "events", Short: "Inspect and act on received events"}
 	addConfigFlag(cmd)
-	cmd.AddCommand(newEventsListCmd(), newEventsInspectCmd(), newEventsReprocessCmd(), newEventsRerouteCmd(),
+	cmd.AddCommand(newEventsListCmd(), newEventsWatchCmd(), newEventsInspectCmd(), newEventsReprocessCmd(), newEventsRerouteCmd(),
 		newEventsDismissCmd(), newEventsConfirmCmd())
 	return cmd
 }

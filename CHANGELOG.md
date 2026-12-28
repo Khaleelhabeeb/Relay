@@ -11,6 +11,7 @@ registration API are versioned on their own. Breaking changes to them bump those
 First release: a self-hosted Paystack webhook router.
 
 ### Added
+- `relay events watch` follows recent webhook routing and delivery changes in the terminal.
 - **Operator interface for held events and failed deliveries.** Unresolved and ambiguous events,
   exhausted deliveries and failed confirmations can now be managed three ways, all built on one
   core (`internal/ops`) with the same rules and audit trail:
